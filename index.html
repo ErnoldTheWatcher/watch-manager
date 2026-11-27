@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MovieTracker</title>
+
+    <meta name="theme-color"
+          content="#e50914">
+
+    <link rel="manifest"
+          href="manifest.json">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <link rel="icon"
+          href="icons/icon-192.png">
+
+    <script>
+
+        const TMDB_API_KEY =
+            "3393e7f5dbab119e813205ef940eebd5";
+
+        const TMDB_TOKEN =
+            "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzMzkzZTdmNWRiYWIxMTllODEzMjA1ZWY5NDBlZWJkNSIsIm5iZiI6MTc5NTU5NTM1My45MDUsInN1YiI6IjZiMDY5YzU5NDE5OTgxMzI5MmZjMjQ5ZiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.B6zwAD4XudSN38qJg3UnmWC1U_goVa-wrz_6B8m0F8U";
+
+        const TMDB_IMAGE =
+            "https://image.tmdb.org/t/p/w500";
+
+        const TMDB_HEADERS = {
+
+            accept:
+                "application/json",
+
+            Authorization:
+                "Bearer " +
+                TMDB_TOKEN
+
+        };
+
+    </script>
+
+</head>
+
+<body>
+
+    <header class="topbar">
+
+        <h1>
+            🎬 MovieTracker
+        </h1>
+
+        <div class="top-buttons">
+
+            <button id="installBtn"
+                    hidden>
+
+                Install App
+
+            </button>
+
+            <button onclick="exportBackup()">
+
+                Export Backup
+
+            </button>
+
+            <label class="importLabel">
+
+                Import Backup
+
+                <input type="file"
+                       id="importInput"
+                       accept=".json">
+
+            </label>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="searchArea">
+
+            <div class="searchType">
+
+                <button
+                    id="moviesTab"
+                    class="activeTab"
+                    onclick="setType('movie')">
+
+                    Movies
+
+                </button>
+
+                <button
+                    id="seriesTab"
+                    onclick="setType('tv')">
+
+                    TV Shows
+
+                </button>
+
+            </div>
+
+            <div class="searchBox">
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search movie or TV show...">
+
+                <button
+                    onclick="searchTMDB()">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h2 style="margin-bottom:15px;">
+
+                Trending This Week
+
+            </h2>
+
+            <div id="searchResults"
+                 class="resultsGrid">
+
+            </div>
+
+        </section>
+
+        <section class="librarySection">
+
+            <h2>
+
+                My Library
+
+            </h2>
+
+            <div class="filters">
+
+                <input
+                    id="libraryFilter"
+                    type="text"
+                    placeholder="Filter library..."
+                    onkeyup="renderLibrary()">
+
+                <select
+                    id="typeFilter"
+					<select id="sortFilter"
+        onchange="renderLibrary()">
+
+    <option value="title">
+        Title
+    </option>
+
+    <option value="rating">
+        Rating
+    </option>
+
+    <option value="progress">
+        Progress
+    </option>
+
+    <option value="favorite">
+        Favorites
+    </option>
+
+</select>
+                    onchange="renderLibrary()">
+
+                    <option value="all">
+
+                        All
+
+                    </option>
+
+                    <option value="movie">
+
+                        Movies
+
+                    </option>
+
+                    <option value="tv">
+
+                        TV Shows
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div id="library">
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="seriesModal"
+         class="modal">
+
+        <div class="modalContent">
+
+            <span class="closeBtn"
+                  onclick="closeSeriesModal()">
+
+                ×
+
+            </span>
+
+            <div id="seriesDetails">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
+function getTopRated(){
+
+    return [...library]
+        .sort(
+            (a,b)=>
+                b.rating-a.rating
+        )
+        .slice(0,10);
+
+}
